@@ -1,0 +1,11 @@
+POST http://127.0.0.1:5000/api/users
+Content-Type: application/json
+
+{
+   "username":"test1", 
+   "first_name":"testus", 
+   "last_name":"maximus", 
+   "date_of_birth":"2000-05-01", 
+   "email":"test@email.com", 
+   "password":"strong123"
+}
