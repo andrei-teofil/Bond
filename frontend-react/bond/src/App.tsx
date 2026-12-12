@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import Counter from './components/Counter'
+import UsersPage from './components/UsersPage'
 
 function App() {
   return (
@@ -8,6 +9,7 @@ function App() {
       Hello!
 
       <Counter/>
+      <UsersPage/>
     </div>
   )
 }

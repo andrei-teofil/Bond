@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function Counter() {
     const [count, setCount] = useState(0)
@@ -7,6 +7,22 @@ function Counter() {
     function handleClick() {
         setCount(count+1);
     }
+
+    // Runs on every render
+    useEffect(() => {
+        console.log("something changed!")
+    })
+
+    // Runs on the first render
+    useEffect(() => {
+        console.log("first render!")
+    }, [])
+
+    // Runs only when "count" changes
+    // (when any dependency changes)
+    useEffect(() => {
+        console.log("count changed!")
+    }, [count]) // [...] is the dependency array
 
     return(
         <div>
