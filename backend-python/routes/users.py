@@ -49,3 +49,24 @@ def add_user():
 
     return jsonify(newUser), 201
 
+@users_bp.route("/login", methods=["POST"])
+def login():
+    data = request.get_json()
+
+    if (
+        not data
+        or "username" not in data 
+        or "password" not in data
+    ):
+        return jsonify({"error": "Missing attributes"}), 400
+
+    loggedInUser = user_repo.login(
+        data["username"],
+        data["password"],
+    )
+
+    if not loggedInUser:
+        return jsonify({"error": "Invalid username or password"}), 401
+
+    return jsonify(loggedInUser), 200
+
